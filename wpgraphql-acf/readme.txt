@@ -2,9 +2,9 @@
 Contributors: jasonbahl
 Tags: GraphQL, ACF, API, NextJS, Headless
 Requires at least: 5.9
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.3
-Stable tag: 3.3.0
+Stable tag: 3.3.1
 License: GPL-3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -116,6 +116,10 @@ Learn more about how [Appsero collects and uses data](https://appsero.com/privac
 
 == Upgrade Notice ==
 
+= 3.3.1 =
+
+**Sites that bundle ACF in their theme now get their field groups in the schema.** When ACF was included from a theme's `functions.php` instead of installed as a plugin, WPGraphQL for ACF didn't load, so none of its field groups were in the GraphQL Schema. It now loads, and every field group set to show in GraphQL appears, the same as on a site with the ACF plugin. Field groups show in GraphQL unless that setting is turned off. The "Show in GraphQL" setting only appears on a field group once WPGraphQL for ACF loads, so to keep a field group out of the schema, set `'show_in_graphql' => false` where it's registered in PHP or JSON before updating, or turn the setting off right after.
+
 = 3.3.0 =
 
 **A field group no longer replaces a field its type already has.** The field that gives access to a field group is named after its "GraphQL Type Name" setting, so a field group named "Title" adds a `title` field. When that name matched one of the type's own fields, or a field it gets from an interface, such as `title` on posts, the field group's field replaced it. Now the field group isn't added to that type, the type keeps its own field, and, with `GRAPHQL_DEBUG` enabled, a `FIELD_GROUP_FIELD_COLLISION` debug message names the field group, the type and the field. The field group is still added to its other types.
@@ -169,6 +173,19 @@ ACF Field Groups that did not have "graphql_types" defined AND were assigned to 
 This release is a complete re-architecture of WPGraphQL for ACF, introducing breaking changes to the GraphQL Schema and PHP API. Please read the [upgrade guide](https://www.wpgraphql.com/docs/acf/upgrade-guide) before upgrading.
 
 == Changelog ==
+
+= 3.3.1 =
+
+**Bug Fixes**
+
+* **acf:** detect ACF bundled in a theme by checking on after_setup_theme ([#4806](https://github.com/wp-graphql/wp-graphql/issues/4806))
+* **acf:** skip an empty prefixed clone field instead of crashing the schema build ([#4807](https://github.com/wp-graphql/wp-graphql/issues/4807))
+* **deps-dev:** bump axepress/wp-graphql-stubs from 2.26.2 to 2.28.0 in /plugins/wp-graphql-acf in the wp-graphql-acf-composer-dev-minor-patch group across 1 directory ([#4747](https://github.com/wp-graphql/wp-graphql/issues/4747))
+* **deps-dev:** bump axepress/wp-graphql-stubs from 2.28.0 to 2.29.0 in /plugins/wp-graphql-acf in the wp-graphql-acf-composer-dev-minor-patch group ([#4764](https://github.com/wp-graphql/wp-graphql/issues/4764))
+* **deps-dev:** bump axepress/wp-graphql-stubs from 2.29.0 to 2.30.0 in /plugins/wp-graphql-acf in the wp-graphql-acf-composer-dev-minor-patch group ([#4809](https://github.com/wp-graphql/wp-graphql/issues/4809))
+* **deps-dev:** bump the npm dev group, with the @wordpress/env patch regenerated ([#4821](https://github.com/wp-graphql/wp-graphql/issues/4821))
+* **deps-dev:** upgrade @wordpress/scripts from 27.9.0 to 37.2.0 ([#4778](https://github.com/wp-graphql/wp-graphql/issues/4778))
+* support WordPress 7.2 in the test matrix and Tested up to headers ([#4830](https://github.com/wp-graphql/wp-graphql/issues/4830))
 
 = 3.3.0 =
 

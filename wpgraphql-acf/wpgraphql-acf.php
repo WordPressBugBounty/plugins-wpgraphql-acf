@@ -4,11 +4,11 @@
  * Description: WPGraphQL for ACF seamlessly integrates Advanced Custom Fields with WPGraphQL.
  * Author: WPGraphQL
  * Author URI: https://www.wpgraphql.com
- * Version: 3.3.0
+ * Version: 3.3.1
  * Text Domain: wpgraphql-acf
  * Requires PHP: 7.3
  * Requires at least: 5.9
- * Tested up to: 7.0
+ * Tested up to: 7.2
  * License: GPL-3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Requires Plugins: wp-graphql
@@ -34,7 +34,7 @@ if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
 }
 
 if ( ! defined( 'WPGRAPHQL_FOR_ACF_VERSION' ) ) {
-	define( 'WPGRAPHQL_FOR_ACF_VERSION', '3.3.0' );
+	define( 'WPGRAPHQL_FOR_ACF_VERSION', '3.3.1' );
 }
 
 if ( ! defined( 'WPGRAPHQL_FOR_ACF_VERSION_WPGRAPHQL_REQUIRED_MIN_VERSION' ) ) {
@@ -53,7 +53,10 @@ if ( ! function_exists( 'graphql_acf_init' ) ) {
 	 */
 	function graphql_acf_init() {
 		$wp_graphql_acf = new \WPGraphQLAcf();
-		add_action( 'plugins_loaded', [ $wp_graphql_acf, 'init' ], 50 );
+		// Check for ACF once the active theme is loaded, so ACF bundled in a theme is found too.
+		// Priority 5 is before WPGraphQL fires graphql_init (after_setup_theme, priority 10),
+		// and every other hook init() adds fires on init or later, so none of them is missed.
+		add_action( 'after_setup_theme', [ $wp_graphql_acf, 'init' ], 5 );
 	}
 
 	/**
